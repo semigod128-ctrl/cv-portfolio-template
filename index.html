@@ -3,16 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Iesa Bin Khalid Bakodah — Computer Science &amp; Engineering Portfolio &amp; CV</title>
-  <meta name="description" content="Professional CV and editorial portfolio of Iesa Bin Khalid Bakodah, Computer Science &amp; Engineering student at ISL Engineering College. Projects, academics, experience, portraits and contact.">
-  <meta property="og:title" content="Iesa Bin Khalid Bakodah — CSE Student &amp; Portfolio">
-  <meta property="og:description" content="Professional CV and editorial portfolio of Iesa Bin Khalid Bakodah, Computer Science &amp; Engineering student at ISL Engineering College.">
+  <title>Iesa Bin Khalid Bakodah — Academic Portfolio &amp; CV</title>
+  <meta name="description" content="Curriculum Vitae and academic portfolio of Iesa Bin Khalid Bakodah — spanning New Model High School (7.7 GPA), Hayaath Junior College (Intermediate MPC, 74%), and undergraduate studies at ISL Engineering College, plus projects and certificates.">
+  <meta property="og:title" content="Iesa Bin Khalid Bakodah — Academic Portfolio &amp; CV">
+  <meta property="og:description" content="Curriculum Vitae and academic portfolio of Iesa Bin Khalid Bakodah covering schooling, Intermediate MPC, undergraduate studies, projects, and certificates.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Xanh+Mono:ital@0;1&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("cv_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (_) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
   <style>
     :root {
+      color-scheme: light;
       --paper: #F4F2EC;
       --paper-2: #EDEBE4;
       --ink: #1A1E23;
@@ -58,6 +71,21 @@
       --ease-out: cubic-bezier(.2, .7, .2, 1);
       --ease-in-out: cubic-bezier(.65, 0, .35, 1);
       --grain: none;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #121519;
+      --paper-2: #1B2027;
+      --ink: #F2EFE8;
+      --ink-2: #B0B5BD;
+      --rule-soft: #2E353F;
+      --rose: #A63D76;
+      --rose-light: #3A2231;
+      --rose-deep: #F08EC2;
+      --chestnut: #3E1F0E;
+      --amber: #F0CC70;
+      --error: #F38BB7;
     }
 
     @media (max-width: 1439px) {
@@ -203,7 +231,7 @@
       left: 16px;
       z-index: 100;
       background: var(--ink);
-      color: var(--white);
+      color: var(--paper);
       font-family: var(--font-mono);
       font-weight: 400;
       font-synthesis: none;
@@ -369,6 +397,57 @@
       text-underline-offset: 6px;
     }
 
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      min-width: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-synthesis: none;
+      font-size: 13px;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .theme-toggle:hover {
+      background: var(--rose-light);
+    }
+
+    .theme-toggle svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle .icon-sun {
+      display: none;
+    }
+
+    html[data-theme="dark"] .theme-toggle .icon-sun {
+      display: block;
+    }
+
+    html[data-theme="dark"] .theme-toggle .icon-moon {
+      display: none;
+    }
+
     .menu-btn {
       display: none;
       background: transparent;
@@ -386,6 +465,9 @@
       .site-nav {
         display: none;
       }
+      .header-controls {
+        gap: 8px;
+      }
       .menu-btn {
         display: inline-flex;
       }
@@ -394,6 +476,21 @@
     @media (max-width: 767px) {
       .site-header {
         height: 56px;
+      }
+      .theme-toggle {
+        height: 40px;
+        padding: 0 10px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 389px) {
+      .theme-toggle-text {
+        display: none;
+      }
+      .theme-toggle {
+        padding: 0;
+        width: 40px;
       }
     }
 
@@ -3753,6 +3850,25 @@
       }
     }
 
+    .photo-frame--poster {
+      aspect-ratio: auto;
+      background: var(--paper-2);
+      border: var(--rule);
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .photo-frame--poster img {
+      width: auto;
+      max-width: 100%;
+      max-height: 700px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
     .facts-sec {
       padding-block: var(--sec-pad);
     }
@@ -3981,6 +4097,101 @@
         margin-bottom: var(--s4);
       }
     }
+
+    /* Dark theme surface refinements */
+    @media (prefers-reduced-motion: no-preference) {
+      html, body, .site-header, .site-footer, .cert-card, .broadsheet-card {
+        transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out), border-color 220ms var(--ease-out);
+      }
+    }
+
+    html[data-theme="dark"] .btn--panel-primary {
+      background: var(--white);
+      color: #1A1E23;
+      border-color: var(--white);
+    }
+
+    html[data-theme="dark"] .btn--panel-primary:hover {
+      background: #E7E4DC;
+      border-color: #E7E4DC;
+      color: #1A1E23;
+    }
+
+    html[data-theme="dark"] .panel--meadow .btn--panel-primary {
+      background: var(--amber);
+      color: #1A1E23;
+      border-color: var(--amber);
+    }
+
+    html[data-theme="dark"] .panel--meadow .btn--panel-primary:hover {
+      background: #E4BB56;
+      border-color: #E4BB56;
+      color: #1A1E23;
+    }
+
+    html[data-theme="dark"] .loader-folio-num,
+    html[data-theme="dark"] .loader-star,
+    html[data-theme="dark"] .loader-wordmark {
+      color: var(--amber);
+    }
+
+    html[data-theme="dark"] .loader-rule-fill {
+      background: var(--amber);
+    }
+
+    html[data-theme="dark"] .hero-magazine-right {
+      background: #1D252C;
+    }
+
+    html[data-theme="dark"] .hero-magazine-side,
+    html[data-theme="dark"] .hero-magazine-credit {
+      background: rgba(18, 21, 25, 0.86);
+      color: var(--ink);
+    }
+
+    html[data-theme="dark"] .broadsheet-card--sage {
+      background: #1E2728;
+    }
+
+    html[data-theme="dark"] .broadsheet-card--stone {
+      background: #25221E;
+    }
+
+    html[data-theme="dark"] .broadsheet-card--cream {
+      background: #22201B;
+    }
+
+    html[data-theme="dark"] .broadsheet-thumb {
+      background: #161D1E;
+    }
+
+    html[data-theme="dark"] .broadsheet-showcase-frame {
+      background: #1B1916;
+    }
+
+    html[data-theme="dark"] .broadsheet-rule {
+      border-top-color: rgba(242, 239, 232, 0.34);
+    }
+
+    html[data-theme="dark"] .cert-frame-btn {
+      background: #171B20;
+    }
+
+    html[data-theme="dark"] .cert-frame-btn:hover {
+      background: #20262E;
+    }
+
+    html[data-theme="dark"] .cert-lightbox {
+      background: rgba(6, 8, 11, 0.92);
+    }
+
+    html[data-theme="dark"] .cert-lightbox-stage {
+      background: #171B20;
+    }
+
+    html[data-theme="dark"] .book-cover {
+      outline-color: rgba(255, 255, 255, 0.14);
+    }
   </style>
 </head>
 <body>
@@ -4005,7 +4216,7 @@
       <div class="loader-wordmark-clip">
         <div class="loader-wordmark">IESA BIN KHALID BAKODAH</div>
       </div>
-      <p class="loader-tagline">Computer Science &amp; Engineering &middot; Curriculum Vitae.</p>
+      <p class="loader-tagline">Education &middot; Projects &middot; Curriculum Vitae.</p>
       <div class="loader-rule" aria-hidden="true">
         <div class="loader-rule-fill" id="loader-rule-fill"></div>
       </div>
@@ -4023,14 +4234,26 @@
       <a class="logo choreo choreo--down" style="--choreo-delay: 0ms;" href="#/" aria-label="Iesa Bin Khalid Bakodah, home">
         <span class="logo-name">IESA BAKODAH</span>
       </a>
-      <nav class="site-nav" aria-label="Main" id="desktop-nav">
-        <a class="choreo choreo--down" style="--choreo-delay: 55ms;" href="#/projects" data-nav="projects">Projects</a>
-        <a class="choreo choreo--down" style="--choreo-delay: 110ms;" href="#/experience" data-nav="experience">Experience</a>
-        <a class="choreo choreo--down" style="--choreo-delay: 165ms;" href="#/academics" data-nav="academics">Academics</a>
-        <a class="choreo choreo--down" style="--choreo-delay: 220ms;" href="#/cv" data-nav="cv">CV &amp; Photos</a>
-        <a class="choreo choreo--down" style="--choreo-delay: 275ms;" href="#/contact" data-nav="contact">Contact</a>
-      </nav>
-      <button type="button" class="menu-btn label choreo choreo--down" style="--choreo-delay: 110ms;" id="menu-btn" aria-expanded="false" aria-controls="menu-panel">MENU</button>
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Main" id="desktop-nav">
+          <a class="choreo choreo--down" style="--choreo-delay: 55ms;" href="#/projects" data-nav="projects">Projects</a>
+          <a class="choreo choreo--down" style="--choreo-delay: 110ms;" href="#/experience" data-nav="experience">Experience</a>
+          <a class="choreo choreo--down" style="--choreo-delay: 165ms;" href="#/academics" data-nav="academics">Academics</a>
+          <a class="choreo choreo--down" style="--choreo-delay: 220ms;" href="#/cv" data-nav="cv">CV &amp; Photos</a>
+          <a class="choreo choreo--down" style="--choreo-delay: 275ms;" href="#/contact" data-nav="contact">Contact</a>
+        </nav>
+        <button type="button" class="theme-toggle choreo choreo--down" style="--choreo-delay: 300ms;" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"/>
+            <path d="M12 2.5v2.5M12 19v2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2.5 12H5M19 12h2.5M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>
+          </svg>
+          <span class="theme-toggle-text" id="theme-toggle-text">DARK</span>
+        </button>
+        <button type="button" class="menu-btn label choreo choreo--down" style="--choreo-delay: 110ms;" id="menu-btn" aria-expanded="false" aria-controls="menu-panel">MENU</button>
+      </div>
     </div>
   </header>
 
@@ -4070,7 +4293,7 @@
     <noscript>
       <div class="wrap" style="padding: 48px 0;">
         <h1>Iesa Bin Khalid Bakodah</h1>
-        <p>Computer Science &amp; Engineering Student at ISL Engineering College. JavaScript is required to render the interactive views in this portfolio.</p>
+        <p>Academic Portfolio &amp; Curriculum Vitae — New Model High School (7.7 GPA), Hayaath Junior College (MPC, 74%), and ISL Engineering College. JavaScript is required to render the interactive views.</p>
       </div>
     </noscript>
   </main>
@@ -4100,10 +4323,10 @@
       site: {
         name: "Iesa Bin Khalid Bakodah",
         shortName: "Iesa Bakodah",
-        tagline: "Computer Science & Engineering Student at ISL Engineering College.",
+        tagline: "Student & Learner — New Model High School, Hayaath Junior College & ISL Engineering College.",
         basedIn: "Hyderabad, India",
         college: "ISL Engineering College",
-        honesty: "Curriculum Vitae & Portfolio for Iesa Bin Khalid Bakodah (B.E. Computer Science & Engineering, ISL Engineering College). Contact form runs locally in preview mode.",
+        honesty: "Curriculum Vitae & Academic Portfolio for Iesa Bin Khalid Bakodah (Hyderabad, India). Contact form runs locally in preview mode.",
         email: "iesabakodah@gmail.com",
         phone: "9912920828",
         phoneDisplay: "+91 99129 20828",
@@ -4114,11 +4337,11 @@
           press: "iesabakodah@gmail.com",
           hello: "iesabakodah@gmail.com"
         },
-        agent: "Direct Student Inquiries — ISL Engineering College, Hyderabad",
+        agent: "Direct Student Inquiries — Hyderabad, India",
         newsletter: {
-          name: "GitHub & Code Archive",
+          name: "Academic & Project Archive",
           readers: 24,
-          blurb: "Coursework repositories, algorithm notes and student engineering builds."
+          blurb: "Education milestones, verified certificates, and independent student projects."
         }
       },
       topics: [
@@ -4142,42 +4365,49 @@
           topic: "web",
           pub: "react-ts",
           date: "2026-12-01",
-          standfirst: "A smart personal web assistant app that collects, organizes, and syncs articles, videos, images, files, links, and notes in one privacy-first vault with a built-in AI assistant.",
+          standfirst: "A smart personal web assistant app that collects, organizes, and syncs articles, videos, images, files, links, and notes in one privacy-first vault with AI summary and assistant tools.",
           full: true,
-          image: null,
+          image: "./assets/aistudio/1789978735504_a465ab98.png",
+          width: 864,
+          height: 1232,
+          imageFit: "poster",
+          imageAlt: "WebVault — All Your Web. One App. product overview showing mobile web search, saved articles/videos/images/files, collections, cloud sync, AI summary, AI assistant, privacy-first protection, 4-step workflow, and target users.",
+          imageCaption: "WebVault — All Your Web. One App. Keep your entire web organized in one place.",
           url: "#/contact",
           body: [
             { type: "p", text: "Imagine having all the information you find on the internet—articles, videos, images, files, links, and study notes—in one place. WebVault is a smart personal web assistant app built around four simple goals: find anything on the web, save what matters, access it anytime anywhere, and stay organized and in control.[[1]]" },
             { type: "h2", text: "Key features" },
             { type: "list", items: [
-              "Web Search — Search the entire web directly inside the app (with text or voice input) and get smart, relevant results.",
-              "Save & Organize — Save articles, videos, images, links, files, and notes in one unified library across dedicated All, Articles, Videos, Images, and Files filters.",
-              "Cloud Sync — Keep your vault automatically synchronized so you can access saved resources across every device.",
-              "AI Assistant — Generate concise summaries, surface insights, and get quick answers directly from your saved content.",
-              "Privacy First — Your data belongs to you, stored safely and securely with user-first privacy controls."
+              "Web Search — Find information quickly across the web directly inside the app.",
+              "Save & Organize — Save links, articles, videos, images, and files across dedicated Articles, Videos, Images, and Files filters and custom Collections.",
+              "Cloud Sync — Access your organized vault and saved information on any device.",
+              "AI Summary — Instantly summarize long articles and find key information without digging through tabs.",
+              "AI Assistant — Summarize and query information directly inside your saved content.",
+              "Privacy First — Keep personal information safe and secure with user-first privacy controls."
             ] },
-            { type: "pull", text: "Search, save, organize, and access—your entire online world, organized for you in one app." },
+            { type: "pull", text: "Stop losing important information—keep your entire web organized in one place." },
             { type: "h2", text: "How it works" },
             { type: "list", items: [
               "1. Search — Find information across the web without switching between disconnected browser tabs.",
-              "2. Save — Tap once to capture Wikipedia articles, YouTube videos, Unsplash images, Google Docs study notes, files, and links.",
+              "2. Save — Tap once to save articles, videos, images, files, links, and study notes.",
               "3. Organize — Sort captured items cleanly into folders, custom collections, or tags.",
               "4. Access — View your organized vault anytime, anywhere, on any device."
             ] },
-            { type: "p", text: "The mobile interface keeps navigation effortless with four focused destinations—Home, Library, Collections, and Profile—paired with instant content-type filters so a saved lecture note or video is always one tap away.[[2]]" },
+            { type: "p", text: "The mobile interface keeps navigation effortless with focused tabs for Home, Library, Collections, and Settings—paired with quick content-type filters and one-tap AI summaries so important notes and links are always within reach.[[2]]" },
             { type: "h2", text: "Who it is built for" },
             { type: "list", items: [
-              "Students — Research papers, lecture notes, reference links, and exam study collections.",
+              "Students — Lecture notes, reference links, and exam study collections.",
               "Professionals — Work references, project assets, documentation, and technical briefs.",
+              "Researchers — Papers, web findings, citations, and AI-assisted summaries.",
               "Creators — Visual inspiration, video references, articles, and creative ideas.",
               "Everyone — Anyone tired of losing favorite links, files, and important web discoveries."
             ] },
-            { type: "p", text: "Stop losing your favorite links, files, and important information—WebVault brings the whole web together under one calm, searchable roof.[[3]]" }
+            { type: "p", text: "Stop losing important information—WebVault brings the whole web together under one calm, searchable roof.[[3]]" }
           ],
           notes: [
-            "Core tagline: “All Your Web. One App. — Search, Save, Organize, Access.”",
-            "Unified vault supports multi-source items including web articles (e.g., Wikipedia), videos (e.g., YouTube), images (e.g., Unsplash), and documents (e.g., Google Docs study notes).",
-            "Designed as an end-to-end personal web assistant combining search, structured collections, cross-device cloud sync, AI-powered summaries, and privacy-first storage."
+            "Core tagline: “All Your Web. One App. — Search → Save → Organize → Access.”",
+            "Unified vault supports articles, videos, images, files, and organized collections with one-tap AI Summary.",
+            "Built for students, professionals, researchers, creators, and everyday web users who want cloud-synced, privacy-first organization."
           ]
         },
         {
@@ -4353,24 +4583,26 @@
         }
       ],
       survey: {
-        respondents: 4,
-        cooperatives: 12,
-        countries: 8,
+        respondents: 3,
+        cooperatives: 6,
+        countries: 9,
         rows: [
-          { pct: 88, text: "focus on Data Structures, Algorithms & problem solving in C++, Java and Python", stops: ["#F2D35E", "#F6A08F", "#E79CC8"] },
-          { pct: 82, text: "hands-on experience building full-stack web apps with HTML, CSS, JS, TypeScript & SQL", stops: ["#E79CC8", "#D7A6E4"] },
-          { pct: 76, text: "core CS systems coursework covering Operating Systems, DBMS & Computer Networks", stops: ["#F6A08F", "#E79CC8", "#D7A6E4"] }
+          { pct: 77, text: "Secondary Schooling (SSC) academic standing at New Model High School — 7.7 GPA", stops: ["#F2D35E", "#F6A08F", "#E79CC8"] },
+          { pct: 74, text: "Intermediate (10+2, MPC — Mathematics, Physics & Chemistry) result at Hayaath Junior College — 74%", stops: ["#E79CC8", "#D7A6E4"] },
+          { pct: 100, text: "Active engagement across Undergraduate B.E. studies at ISL Engineering College, projects & 6 verified certificates", stops: ["#F6A08F", "#E79CC8", "#D7A6E4"] }
         ],
         statementPct: 100,
-        source: "Self-assessed undergraduate Computer Science & Engineering focus profile — ISL Engineering College, Hyderabad."
+        source: "Complete educational progression — New Model High School (7.7 GPA), Hayaath Junior College (MPC, 74%), and ISL Engineering College, Hyderabad."
       },
       talks: [
         { date: "2027-03-18", event: "ISL Engineering College CSE Symposium", city: "Hyderabad", country: "India", format: "Project Demo", title: "Campus Attendance & Timetable Portal", link: { type: "details", url: "#/projects/campus-attendance-portal" } },
         { date: "2027-01-25", event: "Hyderabad Student Dev Sprint", city: "Hyderabad", country: "India", format: "Hackathon", title: "Real-Time Graph & Pathfinding Visualizer", link: { type: "details", url: "#/projects/dsa-visualizer-suite" } },
         { date: "2026-12-19", event: "ISL Coding Club Winter Session", city: "Hyderabad", country: "India", format: "Workshop", title: "Clean Relational Schemas & SQL Indexing", link: { type: "details", url: "#/projects/smart-library-dbms" } },
+        { date: "2026-12-02", event: "Freedom With AI", city: "Online", country: "India", format: "Certificate", title: "Freedom With AI Masterclass (ID: FWAI-MC-20261202-6F341E)", link: { type: "details", url: "#/academics?section=certificates" } },
         { date: "2026-11-30", event: "TrainWithShubham", city: "Online", country: "India", format: "Certificate", title: "Kubernetes Live Project On AWS — Masterclass (Serial: 6RB6JEU8)", link: { type: "details", url: "#/academics?section=certificates" } },
         { date: "2026-11-01", event: "VaultofCodes", city: "Online", country: "India", format: "Workshop", title: "2-Hour Ethical Hacking & Cybersecurity Workshop", link: { type: "details", url: "#/academics?section=certificates" } },
         { date: "2026-10-14", event: "ISL Engineering College Lab Showcase", city: "Hyderabad", country: "India", format: "Lab Review", title: "Building a Minimal POSIX Shell in C++", link: { type: "details", url: "#/projects/mini-shell-posix" } },
+        { date: "2026-10-05", event: "ICAT — Internship Common Aptitude Test", city: "Online", country: "India", format: "Assessment", title: "Internship Common Aptitude Test (Cert No: CIT-P-3780654)", link: { type: "details", url: "#/academics?section=certificates" } },
         { date: "2026-09-30", event: "ISL Engineering College · AWS Student Builder Group (Ship 2 Skill)", city: "Hyderabad", country: "India", format: "Competition", title: "SKILL 2 BUILD — KIRO RUSH Website-Building Competition", link: { type: "details", url: "#/academics?section=certificates" } },
         { date: "2026-09-15", event: "Google Student Ambassador Program 2026", city: "Hyderabad", country: "India", format: "Challenge", title: "Fund My Crazy: Build Night Champion", link: { type: "details", url: "#/academics?section=certificates" } },
         { date: "2026-08-22", event: "Department of CSE Technical Seminar", city: "Hyderabad", country: "India", format: "Seminar", title: "Practical Git Workflows for Student Teams", link: { type: "details", url: "#/projects/isl-event-scheduler" } },
@@ -4380,68 +4612,67 @@
       ],
       talkTopics: [
         {
-          title: "Full-Stack Web Engineering",
-          description: "Designing accessible, responsive web interfaces backed by structured REST APIs and normalized SQL databases—built with clean HTML, CSS, JavaScript and TypeScript.",
-          meta: "Frontend & Backend · Web Applications"
+          title: "Academic & Analytical Foundations",
+          description: "Grounded by consistent schooling at New Model High School (7.7 GPA) and quantitative MPC studies in Mathematics, Physics, and Chemistry at Hayaath Junior College (74%).",
+          meta: "Schooling · Intermediate MPC · Undergraduate B.E."
         },
         {
-          title: "Algorithms & Systems Foundations",
-          description: "Implementing core data structures, graph traversals, memory-safe C++ utilities and operating systems concepts from first principles.",
-          meta: "C++ · Java · Python · Linux"
+          title: "Applied Projects & Digital Products",
+          description: "Turning ideas into practical tools—from WebVault to responsive web apps, study utilities, and structured databases designed for everyday usability.",
+          meta: "WebVault · Web Apps · Problem Solving"
         },
         {
-          title: "Collaborative Campus Engineering",
-          description: "Working across student teams at ISL Engineering College on hackathons, technical labs and open-source utilities with clear documentation and Git workflows.",
-          meta: "Internships · Hackathons · Team Projects"
+          title: "Workshops, Competitions & Certificates",
+          description: "Continuous learning beyond the classroom through hands-on masterclasses, cybersecurity workshops, website-building competitions, and student ambassador challenges.",
+          meta: "AWS · Cybersecurity · Build Night · Campus Teams"
         }
       ],
       books: [
         {
           id: "be-cse-isl",
-          title: "B.E. Computer Science & Engineering",
-          subtitle: "Undergraduate Engineering Degree at ISL Engineering College",
+          title: "Undergraduate Degree (B.E.)",
+          subtitle: "Bachelor of Engineering at ISL Engineering College",
           year: "PRESENT",
           status: "forthcoming",
           forthcomingLabel: "Currently Enrolled",
           publisher: "ISL Engineering College",
-          pages: 8,
-          format: "Full-time B.E. Undergraduate Track · Hyderabad",
-          hook: "Core undergraduate training in algorithms, systems architecture, database engineering and modern software development.",
+          pages: 4,
+          format: "B.E. (Computer Science & Engineering) · Hyderabad",
+          hook: "Currently pursuing undergraduate engineering studies at ISL Engineering College, combining structured coursework with hands-on projects and campus workshops.",
           description: [
-            "Currently pursuing a Bachelor of Engineering in Computer Science & Engineering at ISL Engineering College, Hyderabad. Coursework balances theoretical foundations with practical laboratory engineering.",
-            "Key academic focus spans Data Structures & Algorithms, Object-Oriented Programming, Operating Systems, Database Management Systems, Computer Networks and Web Engineering."
+            "Currently pursuing an undergraduate Bachelor of Engineering (B.E. in Computer Science & Engineering) at ISL Engineering College, Hyderabad.",
+            "Balancing core university academics with practical project building, collaborative hackathons, and verified industry workshops."
           ],
           contents: [
-            "Data Structures & Algorithms",
-            "Object-Oriented Programming (Java & C++)",
-            "Database Management Systems & SQL",
-            "Operating Systems & Shell Scripting",
-            "Computer Networks & Protocols",
-            "Software Engineering & Design Patterns",
-            "Web Technologies & Full-Stack Labs"
+            "Core Computing & Problem Solving",
+            "Database Systems & Structured Data",
+            "Web & Software Application Design",
+            "Operating Systems & Networking Basics",
+            "Campus Labs, Seminars & Team Projects"
           ],
-          cover: { style: "meadow", coverTitle: "B.E. CSE", image: null },
+          cover: { style: "meadow", coverTitle: "B.E. DEGREE", image: null },
           url: "#/cv"
         },
         {
-          id: "intermediate-mpc-hataath",
+          id: "intermediate-mpc-hayaath",
           title: "Intermediate (MPC)",
           subtitle: "Higher Secondary (10+2) · Mathematics, Physics & Chemistry",
           year: "74%",
           status: "published",
-          publisher: "Hataath Junior College",
+          publisher: "Hayaath Junior College",
           pages: 2,
           format: "MPC Stream · Secured 74%",
-          hook: "Completed Intermediate education in the MPC (Mathematics, Physics & Chemistry) stream from Hataath Junior College, securing 74%.",
+          hook: "Completed Intermediate education in the MPC (Mathematics, Physics & Chemistry) stream from Hayaath Junior College, securing 74%.",
           description: [
-            "Completed Higher Secondary (Intermediate, 10+2) in the Mathematics, Physics, and Chemistry (MPC) stream at Hataath Junior College, securing an aggregate score of 74%.",
-            "Built a solid analytical and quantitative foundation in calculus, algebra, mechanics, and structured problem solving—preparing directly for undergraduate engineering studies in Computer Science."
+            "Completed Higher Secondary (Intermediate, 10+2) in the Mathematics, Physics, and Chemistry (MPC) stream at Hayaath Junior College, securing an aggregate score of 74%.",
+            "Built a strong analytical and quantitative foundation across calculus, algebra, mechanics, chemistry, and structured problem solving."
           ],
           contents: [
-            "Mathematics (Calculus, Matrices, Coordinate Geometry & Probability)",
-            "Physics (Mechanics, Electromagnetism & Modern Physics)",
-            "Chemistry (Physical, Organic & Inorganic Fundamentals)",
-            "Analytical Reasoning & Engineering Entrance Preparation"
+            "Mathematics (Calculus, Algebra, Matrices & Probability)",
+            "Physics (Mechanics, Waves & Electromagnetism)",
+            "Chemistry (Physical, Organic & Inorganic Principles)",
+            "Laboratory Practicals & Quantitative Analysis",
+            "Higher Secondary Exam Discipline (74% Result)"
           ],
           cover: { style: "rose", coverTitle: "MPC 74%", image: null },
           url: "#/cv"
@@ -4458,28 +4689,29 @@
           hook: "Completed secondary schooling from New Model High School, achieving a strong academic result of 7.7 GPA.",
           description: [
             "Completed secondary school education (SSC) at New Model High School with a final result of 7.7 GPA.",
-            "Developed early discipline in mathematics, general sciences, communication, and foundational computing skills that inspired the path toward Computer Science & Engineering."
+            "Developed strong study habits, core grounding in mathematics and sciences, clear English communication, and early curiosity for technology and problem solving."
           ],
           contents: [
             "Mathematics & Logical Reasoning",
             "Physical & Natural Sciences",
+            "Social Studies & General Awareness",
             "English Communication & Composition",
-            "Computer Basics & Academic Foundations"
+            "Secondary School Academic Standing (7.7 GPA)"
           ],
           cover: { style: "pixel", coverTitle: "NEW MODEL HIGH SCHOOL · 7.7 GPA", image: null },
           url: "#/cv"
         }
       ],
       reports: [
-        { year: "CORE", title: "Data Structures & Algorithms (C++ / Java)", publisher: "ISL Engineering College", role: "Coursework & Lab" },
-        { year: "CORE", title: "Database Management Systems & Relational SQL", publisher: "ISL Engineering College", role: "Coursework & Lab" },
-        { year: "CORE", title: "Operating Systems & Linux Command Line", publisher: "ISL Engineering College", role: "Coursework & Lab" },
-        { year: "CORE", title: "Computer Networks & Web Engineering", publisher: "ISL Engineering College", role: "Coursework & Project" }
+        { year: "B.E.", title: "Undergraduate Degree — Computer Science & Engineering", publisher: "ISL Engineering College", role: "Currently Enrolled" },
+        { year: "10+2", title: "Intermediate — MPC (Mathematics, Physics & Chemistry)", publisher: "Hayaath Junior College", role: "Secured 74%" },
+        { year: "SSC", title: "Secondary Schooling (10th Standard)", publisher: "New Model High School", role: "Result: 7.7 GPA" },
+        { year: "CERTS", title: "AI Masterclass, AWS Kubernetes, Cybersecurity, ICAT, Skill 2 Build & Build Night", publisher: "Freedom With AI · TrainWithShubham · VaultofCodes · ICAT · ISLEC · Google", role: "6 Verified Certificates" }
       ],
       bios: {
-        short: "Iesa Bin Khalid Bakodah is a Computer Science & Engineering undergraduate student at ISL Engineering College in Hyderabad. He builds clean, practical software across algorithms, web development and core CS systems.",
-        medium: "Iesa Bin Khalid Bakodah is a Computer Science & Engineering student at ISL Engineering College, Hyderabad. After completing his schooling at New Model High School (7.7 GPA) and Intermediate in MPC at Hataath Junior College (74%), he is now pursuing his B.E. degree—focusing on Data Structures & Algorithms, relational databases, cloud DevOps and responsive full-stack web applications like WebVault.",
-        long: "Iesa Bin Khalid Bakodah is an undergraduate Computer Science & Engineering student at ISL Engineering College in Hyderabad, India. He completed his secondary schooling at New Model High School with a 7.7 GPA and earned 74% in Intermediate (MPC — Mathematics, Physics & Chemistry) from Hataath Junior College before entering engineering. Grounded in core CS fundamentals, his technical work spans C++, Java, Python, JavaScript, TypeScript, SQL, AWS, and Kubernetes—highlighted by projects such as WebVault and certified workshops in cloud deployment and cybersecurity. Driven by curiosity about how reliable systems work under the hood, he is actively seeking software engineering internships and collaborative engineering opportunities."
+        short: "Iesa Bin Khalid Bakodah is a student from Hyderabad whose education spans New Model High School (7.7 GPA), Intermediate MPC at Hayaath Junior College (74%), and ongoing B.E. studies at ISL Engineering College.",
+        medium: "Iesa Bin Khalid Bakodah is an undergraduate student based in Hyderabad, India. He completed his secondary schooling at New Model High School with a 7.7 GPA, earned 74% in Intermediate (MPC — Mathematics, Physics & Chemistry) at Hayaath Junior College, and is currently pursuing his B.E. degree at ISL Engineering College. Alongside his academics, he builds practical projects like WebVault and actively participates in technical workshops and student innovation challenges.",
+        long: "Iesa Bin Khalid Bakodah is a dedicated student and builder from Hyderabad, India. His academic journey reflects steady growth across every stage: completing secondary schooling at New Model High School with a 7.7 GPA, earning 74% in Intermediate (MPC — Mathematics, Physics & Chemistry) from Hayaath Junior College, and now pursuing an undergraduate B.E. degree in Computer Science & Engineering at ISL Engineering College. Beyond classroom learning, Iesa combines analytical fundamentals with hands-on creation—developing projects such as WebVault and earning certificates across AI masterclasses, cloud infrastructure, cybersecurity, internship aptitude assessments, website-building competitions, and the Google Student Ambassador Program. He welcomes internships, mentorship, and collaborative opportunities."
       },
       headshots: [
         {
@@ -4518,6 +4750,23 @@
       ],
       certificates: [
         {
+          id: "freedom-with-ai-masterclass",
+          title: "Freedom With AI Masterclass",
+          kind: "Certificate of Completion",
+          issuer: "Freedom With AI",
+          signatory: "Avinash Mada · Founder, Freedom With AI",
+          date: "2026-12-02",
+          dateLabel: "02 DEC 2026",
+          serial: "FWAI-MC-20261202-6F341E",
+          skills: "Applied AI · Prompt Workflows · AI Productivity",
+          summary: "Awarded to Iesa Bakodah in recognition of completing and finishing all activities in the Freedom With AI Masterclass.",
+          file: "./assets/aistudio/IMG_20261204_000714_8c6c9ad0.jpg",
+          downloadName: "iesa-bakodah-freedom-with-ai-masterclass-certificate.jpg",
+          width: 1079,
+          height: 730,
+          alt: "AI Masterclass Certificate of Completion presented to Iesa Bakodah by Freedom With AI (Avinash Mada, Founder) for completing the Freedom With AI Masterclass on 2 December 2026, certificate ID FWAI-MC-20261202-6F341E."
+        },
+        {
           id: "kubernetes-aws-masterclass",
           title: "Kubernetes Live Project On AWS — Masterclass",
           kind: "Certificate of Completion",
@@ -4550,6 +4799,23 @@
           width: 2000,
           height: 1414,
           alt: "Certificate of Participation awarded to Iesa Bin Khalid Bakodah by VaultofCodes (Kartik Ahlawat, Founder and CEO) for completing the 2-Hour Ethical Hacking and Cybersecurity Workshop on 1 November 2026."
+        },
+        {
+          id: "icat-internship-aptitude-test",
+          title: "Internship Common Aptitude Test (ICAT)",
+          kind: "Certificate of Participation",
+          issuer: "ICAT · Internship Common Aptitude Test",
+          signatory: "Internship Common Aptitude Test (ICAT)",
+          date: "2026-10-05",
+          dateLabel: "05 OCT 2026",
+          serial: "CIT-P-3780654",
+          skills: "Analytical Reasoning · Quantitative Aptitude · Internship Readiness",
+          summary: "Presented to Iesa Khalid for participating in the Internship Common Aptitude Test (ICAT), recognizing dedication, problem-solving aptitude, and career readiness.",
+          file: "./assets/aistudio/IMG_20261204_000744_4ceb2b8c.jpg",
+          downloadName: "iesa-khalid-icat-aptitude-test-certificate.jpg",
+          width: 1079,
+          height: 763,
+          alt: "Certificate of Participation proudly presented to Iesa Khalid for participating in the Internship Common Aptitude Test (ICAT) on 5 October 2026, certificate number CIT-P-3780654."
         },
         {
           id: "skill-2-build-kiro-rush",
@@ -4595,11 +4861,11 @@
         ["Phone", "+91 99129 20828"],
         ["Current Status", "Undergraduate Student (Currently Pursuing B.E.)"],
         ["Undergraduate Education", "B.E. in Computer Science & Engineering — ISL Engineering College"],
-        ["Intermediate (10+2)", "MPC (Mathematics, Physics & Chemistry) — Hataath Junior College · Result: 74%"],
+        ["Intermediate (10+2)", "MPC (Mathematics, Physics & Chemistry) — Hayaath Junior College · Result: 74%"],
         ["Secondary Schooling (SSC)", "New Model High School · Result: 7.7 GPA"],
         ["Location", "Hyderabad, Telangana, India"],
         ["Featured Project", "WebVault — All Your Web. One App. (Search, Save, Organize, Cloud Sync & AI Assistant)"],
-        ["Certificates", "Kubernetes Live Project On AWS — Masterclass (TrainWithShubham, Nov 2026); 2-Hour Ethical Hacking & Cybersecurity Workshop (VaultofCodes, Nov 2026); SKILL 2 BUILD — KIRO RUSH (ISL Engineering College & AWS Student Builder Group, Sep 2026); Fund My Crazy: Build Night Champion (Google Student Ambassador Program 2026)"],
+        ["Certificates", "Freedom With AI Masterclass (Dec 2026, ID: FWAI-MC-20261202-6F341E); Kubernetes Live Project On AWS — Masterclass (TrainWithShubham, Nov 2026); 2-Hour Ethical Hacking & Cybersecurity Workshop (VaultofCodes, Nov 2026); Internship Common Aptitude Test — ICAT (Oct 2026, Cert: CIT-P-3780654); SKILL 2 BUILD — KIRO RUSH (ISL Engineering College & AWS Student Builder Group, Sep 2026); Fund My Crazy: Build Night Champion (Google Student Ambassador Program 2026)"],
         ["Programming Languages", "C, C++, Java, Python, JavaScript, TypeScript, SQL"],
         ["Core Coursework", "Data Structures & Algorithms, DBMS, Operating Systems, Computer Networks, OOP"],
         ["Tools & Workflow", "Git, GitHub, Linux CLI, AWS, Kubernetes, VS Code, REST APIs, Relational Databases"],
@@ -4750,7 +5016,7 @@
             <ul class="book-cover-rose-rows">
               <li class="book-cover-rose-row book-cover-rose-row--big"><span>INTER</span></li>
               <li class="book-cover-rose-row book-cover-rose-row--big"><span>MPC</span></li>
-              <li class="book-cover-rose-row book-cover-rose-row--sub"><span>HATAATH JR. COLLEGE</span><span class="book-cover-rose-num">1</span></li>
+              <li class="book-cover-rose-row book-cover-rose-row--sub"><span>HAYAATH JR. COLLEGE</span><span class="book-cover-rose-num">1</span></li>
               <li class="book-cover-rose-row book-cover-rose-row--sub"><span>SECURED 74%</span><span class="book-cover-rose-num">2</span></li>
             </ul>
             <div class="book-cover-author book-cover-author--italic">${escapeHtml(DATA.site.shortName)}</div>
@@ -5051,8 +5317,8 @@
                     <span class="choreo" style="--choreo-delay: 220ms;">p.01</span>
                   </div>
                   <div class="hero-magazine-center">
-                    <h1 class="hero-magazine-h1 choreo" style="--choreo-delay: 250ms;" tabindex="-1">IESA BIN KHALID BAKODAH — COMPUTER SCIENCE &amp; ENGINEERING STUDENT AT ISL ENGINEERING COLLEGE.</h1>
-                    <p class="hero-magazine-body choreo" style="--choreo-delay: 350ms;">Currently pursuing a B.E. in Computer Science &amp; Engineering in Hyderabad, building dependable software across algorithms, relational databases and full-stack web engineering.</p>
+                    <h1 class="hero-magazine-h1 choreo" style="--choreo-delay: 250ms;" tabindex="-1">IESA BIN KHALID BAKODAH — ACADEMIC PORTFOLIO &amp; CURRICULUM VITAE.</h1>
+                    <p class="hero-magazine-body choreo" style="--choreo-delay: 350ms;">A balanced educational record from New Model High School (7.7 GPA) and Intermediate MPC at Hayaath Junior College (74%) to undergraduate studies at ISL Engineering College, paired with projects and verified certificates.</p>
                   </div>
                   <div class="hero-magazine-star choreo choreo--star" style="--choreo-delay: 450ms;" aria-hidden="true">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -5063,8 +5329,8 @@
                 <div class="hero-magazine-right choreo-frame" style="--choreo-delay: 180ms;">
                   <img src="${campusPortrait.file}" width="${campusPortrait.width}" height="${campusPortrait.height}" alt="${escapeHtml(campusPortrait.alt)}" style="object-position:${campusPortrait.objectPosition}" decoding="async">
                   <div class="hero-magazine-side choreo" style="--choreo-delay: 470ms;" aria-hidden="true">
-                    <span>ISL Engineering</span>
-                    <span>B.E. CSE</span>
+                    <span>Hyderabad, India</span>
+                    <span>Education &amp; CV</span>
                     <span>p.02</span>
                   </div>
                   <div class="hero-magazine-credit choreo" style="--choreo-delay: 520ms;">Portrait: Hyderabad, 2026</div>
@@ -5079,13 +5345,13 @@
               <div class="intro-iv-top">
                 <div class="intro-iv-num scroll-reveal" style="--reveal-delay: 0ms;" aria-hidden="true">01</div>
                 <div class="intro-iv-kicker scroll-reveal" style="--reveal-delay: 90ms;">
-                  <div class="intro-iv-kicker-label">(Profile)</div>
-                  <p class="intro-iv-quote">&ldquo;Good engineering starts with clear fundamentals—understanding how data structures, memory and databases work beneath the interface before shipping anything on top.&rdquo;</p>
+                  <div class="intro-iv-kicker-label">(Education)</div>
+                  <p class="intro-iv-quote">&ldquo;Every stage of education builds on the last—from strong school foundations and quantitative MPC studies to applied college projects and independent certifications.&rdquo;</p>
                 </div>
-                <div class="intro-iv-tag scroll-reveal" style="--reveal-delay: 160ms;">(ISL Engineering &rsquo;26)</div>
+                <div class="intro-iv-tag scroll-reveal" style="--reveal-delay: 160ms;">(Academic Journey)</div>
               </div>
 
-              <h2 class="intro-iv-question scroll-reveal" style="--reveal-delay: 60ms;">From core Computer Science labs at ISL Engineering College to full-stack web builds, how does theory become practical software?</h2>
+              <h2 class="intro-iv-question scroll-reveal" style="--reveal-delay: 60ms;">From New Model High School and Hayaath Junior College to ISL Engineering College—how has each stage shaped my path?</h2>
 
               <div class="intro-iv-hero scroll-frame">
                 <img src="${editorialPortrait.file}" width="${editorialPortrait.width}" height="${editorialPortrait.height}" alt="${escapeHtml(editorialPortrait.alt)}" style="object-position: 42% 62%;" loading="lazy" decoding="async">
@@ -5093,15 +5359,15 @@
 
               <div class="intro-iv-lower">
                 <div class="intro-iv-answer">
-                  <p class="scroll-reveal" style="--reveal-delay: 0ms;">As an undergraduate Computer Science &amp; Engineering student at ISL Engineering College in Hyderabad, I approach every semester subject as something to build with, not just study for an exam. Data Structures &amp; Algorithms becomes an interactive browser visualizer; Database Management Systems becomes a normalized 3NF inventory engine; Operating Systems becomes a minimal POSIX shell written in C++.</p>
-                  <p class="scroll-reveal" style="--reveal-delay: 90ms;"><img class="intro-iv-inset scroll-frame" src="${campusPortrait.file}" width="${campusPortrait.width}" height="${campusPortrait.height}" alt="${escapeHtml(campusPortrait.alt)}" style="object-position: 50% 38%;" loading="lazy" decoding="async">My toolkit spans C, C++, Java, Python, JavaScript, TypeScript and SQL alongside Linux command-line workflows and Git. Whether collaborating with classmates during campus hackathons or refining accessible web portals between lectures, I care deeply about readable code, thoughtful architecture and steady daily craft. I am currently open to software engineering internships, campus tech collaborations and mentorship opportunities.</p>
+                  <p class="scroll-reveal" style="--reveal-delay: 0ms;">My academic journey began with secondary schooling at New Model High School, where I earned a 7.7 GPA and built steady habits in mathematics, sciences, and communication. I continued into Higher Secondary Intermediate (10+2) in the MPC (Mathematics, Physics &amp; Chemistry) stream at Hayaath Junior College, securing 74% while strengthening my analytical and quantitative problem-solving skills.</p>
+                  <p class="scroll-reveal" style="--reveal-delay: 90ms;"><img class="intro-iv-inset scroll-frame" src="${campusPortrait.file}" width="${campusPortrait.width}" height="${campusPortrait.height}" alt="${escapeHtml(campusPortrait.alt)}" style="object-position: 50% 38%;" loading="lazy" decoding="async">Today, I am pursuing my undergraduate B.E. degree at ISL Engineering College in Hyderabad while broadening my skills beyond the classroom—building practical digital products like WebVault and earning certificates across cloud infrastructure, cybersecurity, web competitions, and student innovation programs. I value consistent learning, clear thinking, and steady progress across every discipline I take on.</p>
                 </div>
               </div>
             </div>
           </section>
 
           <!-- H2b. Editorial broadsheets & Portrait Gallery -->
-          <section class="wrap home-sec" aria-label="Portrait gallery and engineering agenda">
+          <section class="wrap home-sec" aria-label="Portrait gallery and academic journey">
             <div class="broadsheet-grid">
               <article class="broadsheet-card broadsheet-card--sage scroll-reveal" style="--reveal-delay: 0ms;">
                 <header class="broadsheet-head">
@@ -5117,11 +5383,11 @@
                   </div>
                 </div>
                 <div class="broadsheet-meta-row">
-                  <span>Hyderabad · ISL</span>
-                  <span>B.E. CSE</span>
-                  <span>Portfolio 2026</span>
+                  <span>SSC · 7.7 GPA</span>
+                  <span>MPC · 74%</span>
+                  <span>B.E. · Present</span>
                 </div>
-                <p class="broadsheet-sage-copy">Two personal portraits of Iesa Bin Khalid Bakodah—formal campus attire and outdoor golden-hour photography—available in full resolution on the CV &amp; Photos page.</p>
+                <p class="broadsheet-sage-copy">Two personal portraits of Iesa Bin Khalid Bakodah—formal attire and outdoor golden-hour photography—available in full resolution on the CV &amp; Photos page.</p>
               </article>
 
               <article class="broadsheet-card broadsheet-card--stone scroll-reveal" style="--reveal-delay: 110ms;">
@@ -5135,114 +5401,32 @@
 
               <article class="broadsheet-card broadsheet-card--cream scroll-reveal" style="--reveal-delay: 220ms;">
                 <header class="broadsheet-head">
-                  <span class="broadsheet-title">Engineering Focus</span>
+                  <span class="broadsheet-title">Academic Journey</span>
                 </header>
                 <div class="broadsheet-cols">
-                  <div class="broadsheet-kicker">Overview</div>
+                  <div class="broadsheet-kicker">Education</div>
                   <div class="broadsheet-cols-body">
-                    <div class="broadsheet-kicker broadsheet-cols-sub">ISL Engineering College</div>
-                    <p>Currently an undergraduate student pursuing Computer Science &amp; Engineering at ISL Engineering College, Hyderabad. Dedicated to mastering algorithms, systems fundamentals and clean web development.</p>
-                    <p>Every project in this portfolio translates classroom concepts into working software—emphasizing clear data models, responsive design and maintainable source code ready for team collaboration.</p>
+                    <div class="broadsheet-kicker broadsheet-cols-sub">Complete Record</div>
+                    <p>A progressive academic foundation spanning Secondary Schooling at New Model High School (7.7 GPA), Intermediate MPC at Hayaath Junior College (74%), and ongoing undergraduate B.E. studies at ISL Engineering College.</p>
+                    <p>Alongside formal academics, practical projects like WebVault and six verified certificates connect classroom knowledge with real-world problem solving.</p>
                   </div>
                 </div>
-                <p class="broadsheet-callout">Combining Strong Academic Fundamentals With Hands-On Software Engineering Across Web, Databases And Systems.</p>
+                <p class="broadsheet-callout">Equal Commitment To Foundational Schooling, Higher Secondary MPC Sciences, Undergraduate Studies And Applied Learning.</p>
                 <hr class="broadsheet-rule">
                 <div class="broadsheet-agenda">
-                  <div class="broadsheet-kicker" style="padding-top: 4px;">Core Tracks</div>
+                  <div class="broadsheet-kicker" style="padding-top: 4px;">Milestones</div>
                   <ol class="broadsheet-agenda-list">
-                    <li class="broadsheet-agenda-item"><span>01</span><span>Algorithms &amp; DSA</span></li>
-                    <li class="broadsheet-agenda-item"><span>02</span><span>Full-Stack Web</span></li>
-                    <li class="broadsheet-agenda-item"><span>03</span><span>DBMS &amp; Systems</span></li>
-                    <li class="broadsheet-agenda-item"><span>04</span><span>Campus Labs</span></li>
+                    <li class="broadsheet-agenda-item"><span>01</span><span>New Model High School · 7.7 GPA</span></li>
+                    <li class="broadsheet-agenda-item"><span>02</span><span>Hayaath Junior College · MPC 74%</span></li>
+                    <li class="broadsheet-agenda-item"><span>03</span><span>ISL Engineering College · B.E.</span></li>
+                    <li class="broadsheet-agenda-item"><span>04</span><span>WebVault &amp; 6 Certificates</span></li>
                   </ol>
                 </div>
               </article>
             </div>
           </section>
 
-          <!-- H3. Selected projects -->
-          <section class="wrap home-sec" aria-labelledby="sel-writing-h">
-            <div class="grid sec-head scroll-reveal">
-              <div class="sec-head-left">
-                <h2 class="h2-section" id="sel-writing-h">SELECTED PROJECTS</h2>
-              </div>
-              <div class="sec-head-right">
-                <a class="text-link label" href="#/projects">See all ${DATA.articles.length} projects</a>
-              </div>
-            </div>
-            <ul class="writing-list">
-              ${newestFive.map((a) => renderWritingRow(a, false)).join("")}
-            </ul>
-          </section>
-
-          <!-- H4. Technical focus breakdown -->
-          <section class="wrap home-sec" aria-labelledby="numbers-label">
-            <div class="grid">
-              <div class="numbers-intro scroll-reveal">
-                <div class="label" id="numbers-label" style="margin-bottom: 14px;">TECHNICAL PROFILE</div>
-                <p class="lede">Across undergraduate coursework and self-directed engineering builds at ISL Engineering College, I divide my time across three core pillars.</p>
-                <p>Strong problem-solving fundamentals sit beside practical web engineering and systems coursework.</p>
-                <p>Current focus distribution:</p>
-              </div>
-
-              <div class="numbers-charts">
-                ${DATA.survey.rows.map((row, idx) => `
-                  <div class="chart-row" data-chart-row="${idx}" data-pct="${row.pct}">
-                    <div class="chart-svg-wrap">
-                      ${buildPixelSvg(row, 25, 4, 14, 3, "chart-svg--desktop")}
-                      ${buildPixelSvg(row, 20, 5, 14, 3, "chart-svg--mobile")}
-                    </div>
-                    <div class="chart-stat scroll-reveal">
-                      <div class="stat-num"><span class="stat-val" data-target="${row.pct}">${REDUCED_MOTION.matches ? row.pct : 0}</span><span class="stat-pct">%</span></div>
-                      <p class="stat-caption">${escapeHtml(row.text)}</p>
-                    </div>
-                  </div>
-                `).join("")}
-              </div>
-
-              <div class="numbers-statement scroll-reveal">
-                <p class="statement-p">Committed <strong>${DATA.survey.statementPct}%</strong> to continuous learning, clean engineering habits, and shipping practical software as a Computer Science &amp; Engineering student.</p>
-                <p class="numbers-source">${escapeHtml(DATA.survey.source)}</p>
-              </div>
-
-              <table class="sr-only">
-                <caption>Technical focus areas for Iesa Bin Khalid Bakodah</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Engineering Area</th>
-                    <th scope="col">Proficiency Focus</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${DATA.survey.rows.map((r) => `
-                    <tr>
-                      <td>${escapeHtml(r.text)}</td>
-                      <td>${r.pct}%</td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <!-- H5. Upcoming milestones & experience -->
-          <section class="wrap home-sec" aria-labelledby="talks-home-h">
-            <div class="grid">
-              <div class="talks-intro scroll-reveal">
-                <h2 class="h2-section" id="talks-home-h">MILESTONES &amp; LABS</h2>
-                <p>Hackathons, technical workshops, seminar demos and campus project showcases at ISL Engineering College and across Hyderabad.</p>
-                <a class="btn btn--secondary" href="#/experience">All experience</a>
-              </div>
-              <div class="talks-home-list">
-                ${upcomingThree.length
-                  ? `<ul class="talk-list">${upcomingThree.map((t) => renderTalkRow(t, true)).join("")}</ul>`
-                  : `<div class="talk-row talk-row--home"><div style="grid-column:1/-1"><p style="margin:0 0 8px">All recent milestones are archived in the Experience timeline.</p><a class="text-link" href="#/experience">View full timeline</a></div></div>`
-                }
-              </div>
-            </div>
-          </section>
-
-          <!-- H6. Education & Academics strip -->
+          <!-- H3. Complete Education & Academics strip -->
           <section class="wrap home-sec" aria-labelledby="books-home-h">
             <div class="grid sec-head scroll-reveal">
               <div class="sec-head-left">
@@ -5266,7 +5450,57 @@
             </div>
           </section>
 
-          <!-- H6b. Certificates & Credentials -->
+          <!-- H4. Academic progression breakdown -->
+          <section class="wrap home-sec" aria-labelledby="numbers-label">
+            <div class="grid">
+              <div class="numbers-intro scroll-reveal">
+                <div class="label" id="numbers-label" style="margin-bottom: 14px;">ACADEMIC PROFILE</div>
+                <p class="lede">Every stage of my education carries equal importance—from school fundamentals and MPC sciences to university studies and hands-on projects.</p>
+                <p>Consistent academic results backed by ongoing practical workshops and independent builds.</p>
+                <p>Education &amp; learning record:</p>
+              </div>
+
+              <div class="numbers-charts">
+                ${DATA.survey.rows.map((row, idx) => `
+                  <div class="chart-row" data-chart-row="${idx}" data-pct="${row.pct}">
+                    <div class="chart-svg-wrap">
+                      ${buildPixelSvg(row, 25, 4, 14, 3, "chart-svg--desktop")}
+                      ${buildPixelSvg(row, 20, 5, 14, 3, "chart-svg--mobile")}
+                    </div>
+                    <div class="chart-stat scroll-reveal">
+                      <div class="stat-num"><span class="stat-val" data-target="${row.pct}">${REDUCED_MOTION.matches ? row.pct : 0}</span><span class="stat-pct">%</span></div>
+                      <p class="stat-caption">${escapeHtml(row.text)}</p>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+
+              <div class="numbers-statement scroll-reveal">
+                <p class="statement-p">Committed <strong>${DATA.survey.statementPct}%</strong> to well-rounded education, continuous curiosity, and turning knowledge from every academic stage into meaningful work.</p>
+                <p class="numbers-source">${escapeHtml(DATA.survey.source)}</p>
+              </div>
+
+              <table class="sr-only">
+                <caption>Academic progression summary for Iesa Bin Khalid Bakodah</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Education Stage</th>
+                    <th scope="col">Standing</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${DATA.survey.rows.map((r) => `
+                    <tr>
+                      <td>${escapeHtml(r.text)}</td>
+                      <td>${r.pct}%</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- H5. Certificates & Credentials -->
           <section class="wrap home-sec" aria-labelledby="certs-home-h">
             <div class="grid sec-head scroll-reveal">
               <div class="sec-head-left">
@@ -5277,6 +5511,38 @@
               </div>
             </div>
             ${renderCertificatesGrid()}
+          </section>
+
+          <!-- H6. Selected projects -->
+          <section class="wrap home-sec" aria-labelledby="sel-writing-h">
+            <div class="grid sec-head scroll-reveal">
+              <div class="sec-head-left">
+                <h2 class="h2-section" id="sel-writing-h">SELECTED PROJECTS</h2>
+              </div>
+              <div class="sec-head-right">
+                <a class="text-link label" href="#/projects">See all ${DATA.articles.length} projects</a>
+              </div>
+            </div>
+            <ul class="writing-list">
+              ${newestFive.map((a) => renderWritingRow(a, false)).join("")}
+            </ul>
+          </section>
+
+          <!-- H6b. Upcoming milestones & experience -->
+          <section class="wrap home-sec" aria-labelledby="talks-home-h">
+            <div class="grid">
+              <div class="talks-intro scroll-reveal">
+                <h2 class="h2-section" id="talks-home-h">WORKSHOPS &amp; MILESTONES</h2>
+                <p>Technical workshops, competitions, seminars, and academic activities completed across college and national student programs.</p>
+                <a class="btn btn--secondary" href="#/experience">All experience</a>
+              </div>
+              <div class="talks-home-list">
+                ${upcomingThree.length
+                  ? `<ul class="talk-list">${upcomingThree.map((t) => renderTalkRow(t, true)).join("")}</ul>`
+                  : `<div class="talk-row talk-row--home"><div style="grid-column:1/-1"><p style="margin:0 0 8px">All recent milestones are archived in the Experience timeline.</p><a class="text-link" href="#/experience">View full timeline</a></div></div>`
+                }
+              </div>
+            </div>
           </section>
 
           <!-- H7. Feature project spotlight -->
@@ -5291,12 +5557,12 @@
               </div>
               <div class="feature-right">
                 <figure class="photo-figure">
-                  <div class="photo-frame photo-frame--3-2 scroll-frame">
-                    <img src="${campusPortrait.file}" width="${campusPortrait.width}" height="${campusPortrait.height}" alt="${escapeHtml(campusPortrait.alt)}" style="object-position:50% 38%" loading="lazy" decoding="async">
+                  <div class="photo-frame photo-frame--poster scroll-frame">
+                    <img src="${featureArticle.image}" width="${featureArticle.width}" height="${featureArticle.height}" alt="${escapeHtml(featureArticle.imageAlt)}" loading="lazy" decoding="async">
                   </div>
                   <figcaption class="caption-box caption-box--right scroll-caption">
                     <span class="caption-num" aria-hidden="true">2</span>
-                    <span>Iesa Bin Khalid Bakodah — Computer Science &amp; Engineering student at ISL Engineering College.</span>
+                    <span>${escapeHtml(featureArticle.imageCaption)}</span>
                   </figcaption>
                 </figure>
               </div>
@@ -5306,9 +5572,9 @@
           <!-- H8. Opportunities & Internship call -->
           <section class="wrap booking-band" aria-labelledby="booking-h">
             <div class="panel--meadow booking-panel scroll-panel">
-              <div class="label booking-panel-top scroll-reveal" style="--reveal-delay: 100ms;">INTERNSHIPS &amp; COLLABORATION · @${escapeHtml(DATA.site.handle).toUpperCase()}</div>
+              <div class="label booking-panel-top scroll-reveal" style="--reveal-delay: 100ms;">OPPORTUNITIES &amp; COLLABORATION · @${escapeHtml(DATA.site.handle).toUpperCase()}</div>
               <div class="booking-panel-body">
-                <h2 class="booking-panel-h2 scroll-reveal" style="--reveal-delay: 180ms;" id="booking-h">CONNECT WITH IESA FOR INTERNSHIPS, PROJECTS &amp; ENGINEERING ROLES.</h2>
+                <h2 class="booking-panel-h2 scroll-reveal" style="--reveal-delay: 180ms;" id="booking-h">CONNECT WITH IESA FOR INTERNSHIPS, PROJECTS &amp; ACADEMIC COLLABORATIONS.</h2>
                 <p class="label scroll-reveal" style="--reveal-delay: 225ms; margin: 0; color: var(--amber);">${escapeHtml(DATA.site.email)} · ${escapeHtml(DATA.site.phoneDisplay)} · @${escapeHtml(DATA.site.handle)}</p>
                 <div class="booking-panel-actions scroll-reveal" style="--reveal-delay: 270ms;">
                   <a class="btn btn--panel-primary" href="#/contact">Send an inquiry</a>
@@ -5429,8 +5695,8 @@
 
       const heroHtml = article.image
         ? `<figure class="photo-figure">
-            <div class="photo-frame photo-frame--16-9 scroll-frame">
-              <img src="${article.image}" width="${article.width}" height="${article.height}" alt="${escapeHtml(article.imageAlt)}" style="object-position:${article.imagePosition || "50% 42%"}" loading="eager" fetchpriority="high" decoding="async">
+            <div class="photo-frame ${article.imageFit === "poster" ? "photo-frame--poster" : "photo-frame--16-9"} scroll-frame">
+              <img src="${article.image}" width="${article.width}" height="${article.height}" alt="${escapeHtml(article.imageAlt)}" ${article.imageFit === "poster" ? "" : `style="object-position:${article.imagePosition || "50% 42%"}"`} loading="eager" fetchpriority="high" decoding="async">
             </div>
             <figcaption class="caption-box caption-box--left scroll-caption">
               <span class="caption-num" aria-hidden="true">1</span>
@@ -5569,7 +5835,7 @@
                 <div class="view-band-meadow-title-row">
                   <h1 class="view-title" tabindex="-1">EXPERIENCE</h1>
                 </div>
-                <p class="view-band-meadow-lead">${totalCount} technical milestones, campus hackathons and CSE lab showcases at ISL Engineering College and across Hyderabad.</p>
+                <p class="view-band-meadow-lead">${totalCount} workshops, competitions, certificates, and academic activities completed across college and student learning programs.</p>
               </div>
             </div>
           </div>
@@ -5587,7 +5853,7 @@
           </div>
 
           <section class="wrap talk-topics-sec" aria-labelledby="talk-topics-h">
-            <h2 class="h2-section scroll-reveal" id="talk-topics-h">THREE CORE FOCUS AREAS</h2>
+            <h2 class="h2-section scroll-reveal" id="talk-topics-h">THREE CORE PILLARS</h2>
             <div class="grid">
               ${DATA.talkTopics.map((topic, idx) => `
                 <article class="talk-topic-card scroll-reveal" style="--reveal-delay: ${idx * 100}ms;">
@@ -5619,13 +5885,13 @@
               </div>
               <div class="practical-right">
                 <dl class="dl-ruled" style="margin-bottom: var(--s5);">
-                  <div class="dl-row"><dt class="label">STATUS</dt><dd>Undergraduate B.E. Computer Science &amp; Engineering Student at ISL Engineering College</dd></div>
-                  <div class="dl-row"><dt class="label">ROLES</dt><dd>Software Engineering Internships, Frontend/Full-Stack Web Development, Academic Research</dd></div>
-                  <div class="dl-row"><dt class="label">LOCATION</dt><dd>Hyderabad, Telangana, India (open to remote &amp; on-site internships)</dd></div>
-                  <div class="dl-row"><dt class="label">CORE STACK</dt><dd>C, C++, Java, Python, HTML/CSS, JavaScript, TypeScript, SQL, Git &amp; Linux</dd></div>
-                  <div class="dl-row"><dt class="label">COLLABORATION</dt><dd>Available for hackathons, open-source contributions and student engineering teams</dd></div>
+                  <div class="dl-row"><dt class="label">EDUCATION</dt><dd>New Model High School (7.7 GPA) · Hayaath Junior College (MPC, 74%) · ISL Engineering College (B.E., Present)</dd></div>
+                  <div class="dl-row"><dt class="label">ROLES</dt><dd>Internships, Web &amp; App Development, Academic Projects &amp; Research</dd></div>
+                  <div class="dl-row"><dt class="label">LOCATION</dt><dd>Hyderabad, Telangana, India (open to remote &amp; on-site opportunities)</dd></div>
+                  <div class="dl-row"><dt class="label">SKILLS</dt><dd>Analytical Problem Solving, Web Development, Cloud/AWS, Cybersecurity, C/C++, Java, Python &amp; SQL</dd></div>
+                  <div class="dl-row"><dt class="label">COLLABORATION</dt><dd>Available for workshops, competitions, student teams and internships</dd></div>
                 </dl>
-                <a class="btn btn--primary" href="#/contact">Send an internship or project inquiry</a>
+                <a class="btn btn--primary" href="#/contact">Send an inquiry</a>
               </div>
             </div>
           </section>
@@ -5641,7 +5907,7 @@
               <div class="view-band-row">
                 <h1 class="view-title" tabindex="-1">ACADEMICS</h1>
               </div>
-              <div class="label view-band-sub">ISL ENGINEERING COLLEGE · HATAATH JUNIOR COLLEGE · NEW MODEL HIGH SCHOOL</div>
+              <div class="label view-band-sub">ISL ENGINEERING COLLEGE · HAYAATH JUNIOR COLLEGE · NEW MODEL HIGH SCHOOL</div>
             </div>
           </div>
 
@@ -5679,29 +5945,29 @@
 
           <section class="wrap certs-sec" id="academics-certificates" aria-labelledby="academics-certs-h">
             <h2 class="h2-section" id="academics-certs-h" style="margin-bottom: 12px;">CERTIFICATES &amp; CREDENTIALS</h2>
-            <p style="margin: 0 0 var(--s5); color: var(--ink-2);">Verified hands-on courses and technical workshops completed alongside B.E. Computer Science &amp; Engineering studies. Select any certificate to inspect full resolution.</p>
+            <p style="margin: 0 0 var(--s5); color: var(--ink-2);">Verified courses, competitions, and workshops completed alongside academic studies. Select any certificate to inspect full resolution.</p>
             ${renderCertificatesGrid()}
           </section>
 
           <section class="wrap reports-sec" aria-labelledby="reports-h">
-            <h2 class="h2-section" id="reports-h">CORE COURSEWORK &amp; LABS</h2>
+            <h2 class="h2-section" id="reports-h">EDUCATION AT A GLANCE</h2>
             <table class="data-table">
-              <caption class="sr-only">Core Computer Science coursework at ISL Engineering College</caption>
+              <caption class="sr-only">Complete academic education record for Iesa Bin Khalid Bakodah</caption>
               <thead>
                 <tr>
-                  <th scope="col" class="label">TRACK</th>
-                  <th scope="col" class="label">SUBJECT</th>
+                  <th scope="col" class="label">STAGE</th>
+                  <th scope="col" class="label">PROGRAM / FOCUS</th>
                   <th scope="col" class="label">INSTITUTION</th>
-                  <th scope="col" class="label">FORMAT</th>
+                  <th scope="col" class="label">RESULT / STATUS</th>
                 </tr>
               </thead>
               <tbody>
                 ${DATA.reports.map((r) => `
                   <tr>
-                    <td class="num" data-label="Track">${escapeHtml(r.year)}</td>
-                    <td data-label="Subject">${escapeHtml(r.title)}</td>
+                    <td class="num" data-label="Stage">${escapeHtml(r.year)}</td>
+                    <td data-label="Program">${escapeHtml(r.title)}</td>
                     <td data-label="Institution">${escapeHtml(r.publisher)}</td>
-                    <td data-label="Format">${escapeHtml(r.role)}</td>
+                    <td data-label="Result">${escapeHtml(r.role)}</td>
                   </tr>
                 `).join("")}
               </tbody>
@@ -5802,7 +6068,7 @@
                 `;
               }).join("")}
             </dl>
-            <p style="margin: var(--s5) 0 0; color: var(--ink-2);">Iesa Bin Khalid Bakodah · B.E. Computer Science &amp; Engineering · ISL Engineering College.</p>
+            <p style="margin: var(--s5) 0 0; color: var(--ink-2);">Iesa Bin Khalid Bakodah · New Model High School (7.7 GPA) · Hayaath Junior College (MPC, 74%) · ISL Engineering College (B.E.).</p>
           </section>
         </div>
       `;
@@ -6525,7 +6791,7 @@
       if (progressFill) progressFill.style.transform = "scaleX(0)";
 
       let html = null;
-      let title = "Iesa Bin Khalid Bakodah — Computer Science & Engineering Portfolio & CV";
+      let title = "Iesa Bin Khalid Bakodah — Academic Portfolio & CV";
       let postBind = null;
 
       if (path === "/" || path === "") {
@@ -6781,8 +7047,47 @@
       });
     }
 
+    function setupThemeToggle() {
+      const btn = document.getElementById("theme-toggle");
+      const labelEl = document.getElementById("theme-toggle-text");
+      if (!btn) return;
+
+      const applyTheme = (theme, persist) => {
+        const isDark = theme === "dark";
+        document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+        btn.setAttribute("aria-pressed", String(isDark));
+        btn.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+        if (labelEl) labelEl.textContent = isDark ? "LIGHT" : "DARK";
+        if (persist) {
+          try {
+            localStorage.setItem("cv_theme", isDark ? "dark" : "light");
+          } catch (_) {}
+        }
+      };
+
+      const initial = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      applyTheme(initial, false);
+
+      btn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        applyTheme(current === "dark" ? "light" : "dark", true);
+      });
+
+      const mq = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+      if (mq && mq.addEventListener) {
+        mq.addEventListener("change", (e) => {
+          let saved = null;
+          try { saved = localStorage.getItem("cv_theme"); } catch (_) {}
+          if (saved !== "dark" && saved !== "light") {
+            applyTheme(e.matches ? "dark" : "light", false);
+          }
+        });
+      }
+    }
+
     generateGrain();
     renderFooter();
+    setupThemeToggle();
     setupMobileMenu();
     setupCertLightboxAndDownloads();
 
